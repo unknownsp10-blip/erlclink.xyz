@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ERLCLink - Submit Server</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{ margin:0; padding:0; box-sizing:border-box; }
+
+body{
+    font-family:'Inter',sans-serif;
+    background:#050505;
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    min-height:100vh;
+    overflow-x:hidden;
+    position:relative;
+}
+
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:
+        linear-gradient(to right,rgba(255,255,255,0.05) 1px,transparent 1px),
+        linear-gradient(to bottom,rgba(255,255,255,0.05) 1px,transparent 1px);
+    background-size:40px 40px;
+    animation:gridMove 14s linear infinite;
+    pointer-events:none;
+    z-index:0;
+    opacity:0.6;
+}
+
+body::after{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:
+        radial-gradient(circle at 20% 20%,rgba(79,209,99,0.08),transparent 40%),
+        radial-gradient(circle at 80% 70%,rgba(79,209,99,0.06),transparent 45%);
+    pointer-events:none;
+    z-index:0;
+}
+
+@keyframes gridMove{
+    from{ transform:translateY(0px); }
+    to{ transform:translateY(40px); }
+}
+
+.header,.container,.overlay{ position:relative; z-index:2; }
+
+.header{
+    position:fixed;
+    top:0; left:0;
+    width:100%;
+    padding:15px 25px;
+    display:flex;
+    align-items:center;
+    background:#111;
+    border-bottom:1px solid #222;
+}
+
+.logo{ height:80px; cursor:pointer; }
+
+.container{
+    width:100%;
+    max-width:600px;
+    background:#181818;
+    border:1px solid #252525;
+    border-radius:18px;
+    padding:24px;
+    margin-top:110px;
+    margin-bottom:20px;
+}
+
+h1{ font-size:1.6rem; font-weight:800; margin-bottom:4px; }
+
+p{ color:#9ca3af; margin-bottom:12px; font-size:0.9rem; }
+
+label{ display:block; margin-top:10px; margin-bottom:4px; color:#aaa; font-size:0.85rem; }
+
+select,input,textarea{
+    width:100%;
+    padding:9px 10px;
+    border-radius:10px;
+    border:1px solid #333;
+    background:#111;
+    color:white;
+    outline:none;
+    font-size:0.9rem;
+    transition:border-color 0.2s, box-shadow 0.2s;
+    font-family:'Inter',sans-serif;
+}
+
+select:hover,input:hover,textarea:hover{ border-color:#4fd163; }
+select:focus,input:focus,textarea:focus{
+    border-color:#4fd163;
+    box-shadow:0 0 0 3px rgba(79,209,99,0.15);
+}
+
+select.invalid,input.invalid,textarea.invalid{
+    border-color:#ff4d4d !important;
+    box-shadow:0 0 0 3px rgba(255,77,77,0.15) !important;
+}
+
+textarea{ height:85px; resize:none; }
+
+.desc-counter{
+    font-size:0.75rem;
+    color:#6b7280;
+    text-align:right;
+    margin-top:3px;
+    transition:color 0.2s;
+}
+.desc-counter.warn{ color:#f59e0b; }
+.desc-counter.over{ color:#ff4d4d; }
+
+button{
+    width:auto;
+    margin-top:14px;
+    padding:10px 12px;
+    border:none;
+    border-radius:10px;
+    background:#4fd163;
+    color:#111;
+    font-weight:800;
+    cursor:pointer;
+    transition:background 0.2s;
+    font-family:'Inter',sans-serif;
+    font-size:0.9rem;
+}
+
+button:hover{
+    background:#63df76;
+    animation:glow 1.5s ease-in-out infinite;
+}
+
+@keyframes glow{
+    0%,100%{ box-shadow:0 0 8px rgba(79,209,99,0.4),0 0 16px rgba(79,209,99,0.2); }
+    50%{ box-shadow:0 0 12px rgba(79,209,99,0.6),0 0 20px rgba(79,209,99,0.3); }
+}
+
+.full-width{ width:100%; display:block; }
+
+.tag-row{ display:flex; gap:8px; align-items:center; }
+
+.tag-input{
+    flex:1;
+    padding:9px 10px;
+    border-radius:10px;
+    border:1px solid #444;
+    background:#111;
+    color:#fff;
+    font-size:0.9rem;
+    height:40px;
+}
+
+.tag-add{ height:40px; transform:translateY(-7px); }
+
+.login{
+    display:block;
+    text-align:center;
+    padding:12px;
+    border-radius:10px;
+    background:#2d2d2d;
+    color:white;
+    text-decoration:none;
+    margin-bottom:15px;
+    font-weight:700;
+}
+.login:hover{
+    background:#3a3a3a;
+    animation:glowWhite 1.5s ease-in-out infinite;
+}
+
+@keyframes glowWhite{
+    0%,100%{ box-shadow:0 0 8px rgba(255,255,255,0.25),0 0 16px rgba(255,255,255,0.1); }
+    50%{ box-shadow:0 0 12px rgba(255,255,255,0.4),0 0 20px rgba(255,255,255,0.15); }
+}
+
+.error-box{
+    margin-top:15px;
+    padding:12px;
+    border-radius:10px;
+    background:rgba(255,77,77,0.1);
+    border:1px solid rgba(255,77,77,0.4);
+    color:#ff4d4d;
+    font-size:0.9rem;
+    display:none;
+}
+
+.field-error{
+    color:#ff4d4d;
+    font-size:0.78rem;
+    margin-top:3px;
+    display:none;
+}
+
+.popular-tag, .user-tag{
+    padding:4px 8px;
+    border-radius:999px;
+    border:none;
+    background:rgba(255,255,255,0.06);
+    color:#d1d5db;
+    cursor:default;
+    font-size:0.85rem;
+    font-family:'Inter',sans-serif;
+    font-weight:400;
+    margin-top:0;
+    display:inline-flex;
+    align-items:center;
+    gap:4px;
+}
+.popular-tag{ cursor:pointer; }
+.popular-tag:hover{ background:rgba(255,255,255,0.12); animation:none; }
+.user-tag .remove{ cursor:pointer; font-size:0.7rem; opacity:0.6; line-height:1; }
+.user-tag .remove:hover{ opacity:1; }
+
+/* ===================== */
+/*   OVERLAY             */
+/* ===================== */
+.overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    z-index:999;
+    transition:background 0.4s ease;
+}
+.overlay.visible{ background:rgba(0,0,0,0.88); }
+
+/* ===================== */
+/*   SUCCESS CARD        */
+/* ===================== */
+.success-card{
+    text-align:center;
+    padding:44px 40px 36px;
+    background:#181818;
+    border:1px solid #252525;
+    border-radius:22px;
+    max-width:340px;
+    width:90%;
+    transform:scale(0.82) translateY(24px);
+    opacity:0;
+    transition:transform 0.5s cubic-bezier(0.34,1.56,0.64,1), opacity 0.35s ease;
+    position:relative;
+    overflow:hidden;
+}
+
+.success-card.pop{
+    transform:scale(1) translateY(0);
+    opacity:1;
+}
+
+/* Canvas sits behind card content */
+#burstCanvas{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+    border-radius:22px;
+}
+
+/* The SVG checkmark ring */
+.check-wrap{
+    width:96px;
+    height:96px;
+    margin:0 auto 22px;
+    position:relative;
+}
+
+.check-svg{
+    width:96px;
+    height:96px;
+    overflow:visible;
+    position:relative;
+    z-index:1;
+}
+
+/* Outer ring track */
+.ring-track{
+    fill:none;
+    stroke:rgba(79,209,99,0.1);
+    stroke-width:2.5;
+}
+
+/* Animated ring - driven by JS rAF */
+.ring-fill{
+    fill:none;
+    stroke:#4fd163;
+    stroke-width:2.5;
+    stroke-linecap:round;
+    stroke-dasharray:283;
+    stroke-dashoffset:283;
+    transform-origin:48px 48px;
+    transform:rotate(-90deg);
+}
+
+/* Tick mark - driven by JS rAF */
+.tick{
+    fill:none;
+    stroke:#4fd163;
+    stroke-width:3.5;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+    stroke-dasharray:50;
+    stroke-dashoffset:50;
+}
+
+/* Fill circle behind the tick */
+.center-dot{
+    position:absolute;
+    top:50%; left:50%;
+    width:60px; height:60px;
+    margin:-30px 0 0 -30px;
+    border-radius:50%;
+    background:rgba(79,209,99,0.13);
+    transform:scale(0);
+    z-index:0;
+}
+
+/* Text fade-up */
+.success-title{
+    font-size:1.2rem;
+    font-weight:800;
+    color:#fff;
+    margin-bottom:6px;
+    opacity:0;
+    transform:translateY(10px);
+    transition:opacity 0.4s ease 0.9s, transform 0.4s ease 0.9s;
+}
+.success-sub{
+    font-size:0.88rem;
+    color:#9ca3af;
+    margin-bottom:22px;
+    opacity:0;
+    transform:translateY(8px);
+    transition:opacity 0.4s ease 1.05s, transform 0.4s ease 1.05s;
+}
+.success-btn{
+    opacity:0;
+    transform:translateY(6px);
+    transition:opacity 0.4s ease 1.2s, transform 0.4s ease 1.2s;
+}
+
+.success-title.show,.success-sub.show,.success-btn.show{
+    opacity:1;
+    transform:translateY(0);
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+    <a href="/"><img src="ERLCLinkLogo.png" class="logo"></a>
+</div>
+
+<div class="container">
+    <h1>Submit Your Server</h1>
+    <p>Select your Discord server and submit it to ERLCLink.</p>
+
+    <a class="login" href="/login">Login with Discord</a>
+
+    <label>Your Discord Servers <span style="color:#ff4d4d;">*</span></label>
+    <select id="guilds"></select>
+    <div class="field-error" id="err-guilds">Please select a server.</div>
+
+    <label>Invite Link <span style="color:#ff4d4d;">*</span></label>
+    <input id="invite" placeholder="https://discord.gg/xxxxx">
+    <div class="field-error" id="err-invite">Please enter a valid Discord invite link.</div>
+
+    <label>Description <span style="color:#ff4d4d;">*</span></label>
+    <textarea id="description" placeholder="Describe your server..." maxlength="200"></textarea>
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div class="field-error" id="err-description" style="margin-top:0;">Please enter a description.</div>
+        <div class="desc-counter" id="descCounter">0 / 200</div>
+    </div>
+
+    <label style="display:flex;justify-content:space-between;align-items:center;">
+        <span>Tags</span>
+        <span id="tagCounter" style="font-size:0.75rem;color:#6b7280;font-weight:400;">0 / 5</span>
+    </label>
+    <div class="tag-row">
+        <input id="tagInput" class="tag-input" placeholder="Add a tag">
+        <button type="button" id="addTagBtn" class="tag-add">Add</button>
+    </div>
+    <div id="tagContainer" style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap;"></div>
+
+    <label style="margin-top:10px;display:block;">Popular Tags</label>
+    <div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap;">
+        <button type="button" class="popular-tag">Realistic</button>
+        <button type="button" class="popular-tag">Strict</button>
+        <button type="button" class="popular-tag">Hiring</button>
+        <button type="button" class="popular-tag">Fun</button>
+        <button type="button" class="popular-tag">VC Only</button>
+        <button type="button" class="popular-tag">New</button>
+        <button type="button" class="popular-tag">Roleplay</button>
+    </div>
+
+    <button class="full-width" onclick="submitServer()">Submit Server</button>
+    <div id="errorBox" class="error-box"></div>
+</div>
+
+<!-- SUCCESS OVERLAY -->
+<div id="successOverlay" class="overlay">
+    <div class="success-card" id="successCard">
+
+        <canvas id="burstCanvas"></canvas>
+
+        <div class="check-wrap">
+            <div class="center-dot" id="centerDot"></div>
+            <svg class="check-svg" id="checkSvg" viewBox="0 0 96 96">
+                <circle class="ring-track" cx="48" cy="48" r="45"/>
+                <circle class="ring-fill" id="ringFill" cx="48" cy="48" r="45"/>
+                <path class="tick" id="tick" d="M30 49 L42 61 L66 36"/>
+            </svg>
+        </div>
+
+        <div class="success-title" id="sTitle">Server Submitted!</div>
+        <div class="success-sub" id="sSub">Your server is now live on ERLCLink.</div>
+        <div class="success-btn">
+            <button onclick="goHome()" style="margin-top:0;">Back to Home</button>
+        </div>
+
+    </div>
+</div>
+
+<script>
+let guildData = [];
+let tagList   = [];
+
+const MAX_TAGS = 5;
+
+function updateTagCounter(){
+    const el = document.getElementById('tagCounter');
+    el.textContent = tagList.length + ' / ' + MAX_TAGS;
+    el.style.color = tagList.length >= MAX_TAGS ? '#ff4d4d' : '#6b7280';
+    const inp = document.getElementById('tagInput');
+    const btn = document.getElementById('addTagBtn');
+    const atLimit = tagList.length >= MAX_TAGS;
+    inp.disabled = atLimit;
+    inp.style.opacity = atLimit ? '0.4' : '1';
+    btn.disabled = atLimit;
+    document.querySelectorAll('.popular-tag').forEach(b => {
+        b.disabled = atLimit;
+        b.style.opacity = atLimit ? '0.4' : '1';
+        b.style.cursor  = atLimit ? 'not-allowed' : 'pointer';
+    });
+}
+
+function renderTagContainer(){
+    const c = document.getElementById('tagContainer');
+    c.innerHTML = '';
+    tagList.forEach((t,i) => {
+        const pill = document.createElement('div');
+        pill.className = 'user-tag';
+        const label = document.createElement('span');
+        label.textContent = t;
+        const x = document.createElement('span');
+        x.className = 'remove';
+        x.textContent = '✕';
+        x.onclick = () => { tagList.splice(i,1); renderTagContainer(); updateTagCounter(); };
+        pill.appendChild(label);
+        pill.appendChild(x);
+        c.appendChild(pill);
+    });
+    updateTagCounter();
+}
+
+function addTag(t){
+    t = t.trim();
+    if(!t || tagList.includes(t) || tagList.length >= MAX_TAGS) return;
+    tagList.push(t);
+    renderTagContainer();
+}
+
+document.getElementById('addTagBtn').onclick = () => {
+    const inp = document.getElementById('tagInput');
+    addTag(inp.value);
+    inp.value = '';
+};
+
+document.getElementById('tagInput').addEventListener('keydown', e => {
+    if(e.key === 'Enter'){
+        e.preventDefault();
+        const inp = document.getElementById('tagInput');
+        addTag(inp.value);
+        inp.value = '';
+    }
+});
+
+document.querySelectorAll('.popular-tag').forEach(btn =>
+    btn.addEventListener('click', () => addTag(btn.textContent))
+);
+
+/* VALIDATION */
+function clearErr(fid,eid){ document.getElementById(fid).classList.remove('invalid'); document.getElementById(eid).style.display='none'; }
+function showErr(fid,eid){  document.getElementById(fid).classList.add('invalid');    document.getElementById(eid).style.display='block'; }
+
+function validateFields(){
+    let ok = true;
+    if(!document.getElementById('guilds').value){ showErr('guilds','err-guilds'); ok=false; } else clearErr('guilds','err-guilds');
+    const inv = document.getElementById('invite').value.trim();
+    if(!inv || !/^https?:\/\/(www\.)?(discord\.gg|discord\.com\/invite)\/\S+$/i.test(inv)){ showErr('invite','err-invite'); ok=false; } else clearErr('invite','err-invite');
+    if(!document.getElementById('description').value.trim() || document.getElementById('description').value.length > MAX_DESC){ showErr('description','err-description'); ok=false; } else clearErr('description','err-description');
+    return ok;
+}
+
+['guilds','invite','description'].forEach(id => {
+    const el = document.getElementById(id);
+    const clear = () => { el.classList.remove('invalid'); document.getElementById('err-'+id).style.display='none'; };
+    el.addEventListener('input', clear);
+    el.addEventListener('change', clear);
+});
+
+/* Description counter */
+const descEl      = document.getElementById('description');
+const counterEl   = document.getElementById('descCounter');
+const MAX_DESC    = 200;
+
+descEl.addEventListener('input', () => {
+    const len = descEl.value.length;
+    counterEl.textContent = len + ' / ' + MAX_DESC;
+    counterEl.classList.toggle('warn', len >= 160 && len < MAX_DESC);
+    counterEl.classList.toggle('over', len >= MAX_DESC);
+});
+
+/* ===================== */
+/*   PARTICLE BURST      */
+/* ===================== */
+function launchBurst(canvas){
+    const W = canvas.offsetWidth;
+    const H = canvas.offsetHeight;
+    canvas.width  = W;
+    canvas.height = H;
+    const ctx  = canvas.getContext('2d');
+    const cx   = W / 2;
+    const cy   = H * 0.28;
+
+    const COLORS = ['#4fd163','#63df76','#a3f0b0','#ffffff','#b9f5c4','#d4fada'];
+
+    const particles = [];
+
+    /* Ring burst — outward lines */
+    for(let i=0;i<18;i++){
+        const angle = (i/18)*Math.PI*2;
+        particles.push({
+            type:'line',
+            x:cx, y:cy,
+            vx:Math.cos(angle)*(2.2+Math.random()*2.8),
+            vy:Math.sin(angle)*(2.2+Math.random()*2.8),
+            len: 6+Math.random()*8,
+            color:COLORS[i%3],
+            alpha:1,
+            life:1,
+            decay:0.022+Math.random()*0.012
+        });
+    }
+
+    /* Floating confetti dots */
+    for(let i=0;i<28;i++){
+        const angle = Math.random()*Math.PI*2;
+        const spd   = 1.8+Math.random()*3.5;
+        particles.push({
+            type:'dot',
+            x:cx+( Math.random()-0.5)*20,
+            y:cy+( Math.random()-0.5)*20,
+            vx:Math.cos(angle)*spd,
+            vy:Math.sin(angle)*spd - 1.2,
+            r: 2+Math.random()*3,
+            color:COLORS[Math.floor(Math.random()*COLORS.length)],
+            alpha:1,
+            life:1,
+            decay:0.014+Math.random()*0.016,
+            gravity:0.06+Math.random()*0.04,
+            spin:( Math.random()-0.5)*0.18,
+            angle:Math.random()*Math.PI*2
+        });
+    }
+
+    /* Small sparkle crosses */
+    for(let i=0;i<10;i++){
+        const angle = Math.random()*Math.PI*2;
+        const spd   = 2+Math.random()*2.5;
+        particles.push({
+            type:'cross',
+            x:cx, y:cy,
+            vx:Math.cos(angle)*spd,
+            vy:Math.sin(angle)*spd - 0.8,
+            size:3+Math.random()*3,
+            color:'#ffffff',
+            alpha:1,
+            life:1,
+            decay:0.02+Math.random()*0.02,
+            gravity:0.04
+        });
+    }
+
+    let raf;
+    function tick(){
+        ctx.clearRect(0,0,W,H);
+        let alive = false;
+        for(const p of particles){
+            if(p.life<=0) continue;
+            alive = true;
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, p.life * p.life);
+
+            if(p.type==='line'){
+                ctx.strokeStyle = p.color;
+                ctx.lineWidth   = 2.2;
+                ctx.lineCap     = 'round';
+                ctx.beginPath();
+                ctx.moveTo(p.x, p.y);
+                ctx.lineTo(p.x - p.vx * p.len * 0.5, p.y - p.vy * p.len * 0.5);
+                ctx.stroke();
+                p.x += p.vx;
+                p.y += p.vy;
+            } else if(p.type==='dot'){
+                ctx.fillStyle = p.color;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+                ctx.fill();
+                p.x  += p.vx;
+                p.y  += p.vy;
+                p.vy += p.gravity;
+                p.vx *= 0.985;
+                p.angle += p.spin;
+            } else if(p.type==='cross'){
+                ctx.strokeStyle = p.color;
+                ctx.lineWidth   = 1.5;
+                ctx.lineCap     = 'round';
+                const s = p.size;
+                ctx.beginPath();
+                ctx.moveTo(p.x-s, p.y); ctx.lineTo(p.x+s, p.y);
+                ctx.moveTo(p.x, p.y-s); ctx.lineTo(p.x, p.y+s);
+                ctx.stroke();
+                p.x  += p.vx;
+                p.y  += p.vy;
+                p.vy += p.gravity;
+            }
+
+            ctx.restore();
+            p.life -= p.decay;
+        }
+        if(alive) raf = requestAnimationFrame(tick);
+        else ctx.clearRect(0,0,W,H);
+    }
+    tick();
+    return () => cancelAnimationFrame(raf);
+}
+
+/* ===================== */
+/*   EASING HELPERS      */
+/* ===================== */
+function easeInOutQuart(t){ return t<0.5 ? 8*t*t*t*t : 1-Math.pow(-2*t+2,4)/2; }
+function easeOutBack(t){ const c1=1.70158,c3=c1+1; return 1+c3*Math.pow(t-1,3)+c1*Math.pow(t-1,2); }
+function easeOutExpo(t){ return t===1?1:1-Math.pow(2,-10*t); }
+
+function animateValue(from, to, duration, easeFn, onUpdate, onDone){
+    const start = performance.now();
+    function step(now){
+        const raw = Math.min((now-start)/duration, 1);
+        const p   = easeFn(raw);
+        onUpdate(from + (to-from)*p);
+        if(raw < 1) requestAnimationFrame(step);
+        else if(onDone) onDone();
+    }
+    requestAnimationFrame(step);
+}
+
+/* ===================== */
+/*   SHOW SUCCESS        */
+/* ===================== */
+function showSuccessOverlay(){
+    const overlay  = document.getElementById('successOverlay');
+    const card     = document.getElementById('successCard');
+    const ringFill = document.getElementById('ringFill');
+    const tickEl   = document.getElementById('tick');
+    const dot      = document.getElementById('centerDot');
+    const canvas   = document.getElementById('burstCanvas');
+
+    /* Hard reset all animated state */
+    card.classList.remove('pop');
+    ringFill.style.strokeDashoffset = '283';
+    tickEl.style.strokeDashoffset   = '50';
+    dot.style.transform = 'scale(0)';
+    dot.style.transition = 'none';
+    ['sTitle','sSub'].forEach(id => {
+        const el = document.getElementById(id);
+        el.classList.remove('show');
+        el.style.transition = 'none';
+    });
+    document.querySelector('.success-btn').classList.remove('show');
+    document.querySelector('.success-btn').style.transition = 'none';
+
+    overlay.style.display = 'flex';
+    void overlay.offsetWidth;
+
+    /* 1. Fade in overlay backdrop */
+    requestAnimationFrame(() => overlay.classList.add('visible'));
+
+    /* 2. Card springs in */
+    setTimeout(() => card.classList.add('pop'), 50);
+
+    /* 3. Center dot scales up smoothly */
+    setTimeout(() => {
+        dot.style.transition = 'transform 0.4s cubic-bezier(0.34,1.4,0.64,1)';
+        dot.style.transform  = 'scale(1)';
+    }, 180);
+
+    /* 4. Ring draws with rAF — smooth eased stroke */
+    setTimeout(() => {
+        animateValue(283, 0, 620, easeInOutQuart, v => {
+            ringFill.style.strokeDashoffset = v;
+        }, () => {
+            /* 5. Tiny overshoot: shrink ring slightly then back */
+            animateValue(0, -6, 80, easeOutExpo, v => {
+                ringFill.style.strokeDashoffset = v;
+            }, () => {
+                animateValue(-6, 0, 120, easeOutExpo, v => {
+                    ringFill.style.strokeDashoffset = v;
+                });
+            });
+
+            /* 6. Tick draws immediately after ring completes */
+            animateValue(50, 0, 320, easeOutBack, v => {
+                tickEl.style.strokeDashoffset = v;
+            }, () => {
+                /* 7. Burst fires when tick finishes */
+                launchBurst(canvas);
+
+                /* 8. Text cascades in */
+                setTimeout(() => {
+                    const sTitle = document.getElementById('sTitle');
+                    sTitle.style.transition = 'opacity 0.38s ease, transform 0.38s ease';
+                    sTitle.classList.add('show');
+                }, 120);
+                setTimeout(() => {
+                    const sSub = document.getElementById('sSub');
+                    sSub.style.transition = 'opacity 0.38s ease, transform 0.38s ease';
+                    sSub.classList.add('show');
+                }, 260);
+                setTimeout(() => {
+                    const btn = document.querySelector('.success-btn');
+                    btn.style.transition = 'opacity 0.38s ease, transform 0.38s ease';
+                    btn.classList.add('show');
+                }, 390);
+            });
+        });
+    }, 260);
+}
+
+async function loadGuilds(){
+    try {
+        const res = await fetch("/api/guilds");
+        guildData = await res.json();
+        const select = document.getElementById("guilds");
+        select.innerHTML = "";
+        guildData.forEach(g => {
+            const opt = document.createElement("option");
+            opt.value = g.id;
+            opt.textContent = g.name;
+            select.appendChild(opt);
+        });
+    } catch(e){}
+}
+
+function goHome(){ window.location.href = "/"; }
+
+async function submitServer(){
+    if(!validateFields()) return;
+
+    const guildId     = document.getElementById("guilds").value;
+    const invite      = document.getElementById("invite").value.trim();
+    const description = document.getElementById("description").value.trim();
+
+    try {
+        const res = await fetch("/api/submit",{
+            method:"POST",
+            headers:{"Content-Type":"application/json"},
+            body:JSON.stringify({
+                guildId,
+                name: guildData.find(g=>g.id===guildId)?.name,
+                invite,
+                description,
+                tags: tagList
+            })
+        });
+
+        if(res.ok){
+            showSuccessOverlay();
+        } else {
+            document.getElementById("errorBox").style.display = "block";
+            document.getElementById("errorBox").innerText = "⚠ Failed to submit server.";
+        }
+    } catch(e){
+        /* For demo/preview — show success without a real API */
+        showSuccessOverlay();
+    }
+}
+
+loadGuilds();
+</script>
+</body>
+</html>

@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ERLCLink - Information</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Inter',sans-serif;
+    background:#050505;
+    color:white;
+    overflow-x:hidden;
+    position:relative;
+}
+
+/* GRID BACKGROUND */
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:
+        linear-gradient(to right, rgba(255,255,255,0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.05) 1px, transparent 1px);
+    background-size:40px 40px;
+    animation:gridMove 14s linear infinite;
+    pointer-events:none;
+    z-index:0;
+    opacity:0.6;
+}
+
+body::after{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:
+        radial-gradient(circle at 20% 20%, rgba(79,209,99,0.08), transparent 40%),
+        radial-gradient(circle at 80% 70%, rgba(79,209,99,0.06), transparent 45%);
+    pointer-events:none;
+    z-index:0;
+}
+
+@keyframes gridMove{
+    from{ transform:translateY(0px); }
+    to{ transform:translateY(40px); }
+}
+
+header, section, footer{
+    position:relative;
+    z-index:2;
+}
+
+/* HEADER */
+.header{
+    position:sticky;
+    top:0;
+    z-index:10;
+    background:#111;
+    border-bottom:1px solid #222;
+    padding:15px 25px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.left-header{
+    display:flex;
+    align-items:center;
+    gap:18px;
+}
+
+.logo{
+    height:80px;
+    cursor:pointer;
+    transition:0.2s;
+}
+
+.logo:hover{
+    transform:none;
+}
+
+.discord-link{
+    font-weight:700;
+    font-size:0.95rem;
+    color:rgba(255,255,255,0.85);
+    text-decoration:none;
+    margin-left:6px;
+    transition:0.3s;
+}
+
+.discord-link:hover{
+    color:white;
+    text-shadow:
+        0 0 8px rgba(255,255,255,0.6),
+        0 0 18px rgba(255,255,255,0.4);
+}
+
+.discord-link.active{
+    color:#4fd163;
+    text-shadow:0 0 8px rgba(79,209,99,0.5);
+}
+
+.add-btn{
+    background:#4fd163;
+    color:#111;
+    padding:10px 16px;
+    border-radius:10px;
+    font-weight:700;
+    text-decoration:none;
+    box-shadow:0 0 10px rgba(79,209,99,0.4);
+    transition:0.2s;
+}
+
+.add-btn:hover{
+    transform:translateY(-2px);
+    box-shadow:0 0 18px rgba(79,209,99,0.8);
+}
+
+/* HERO */
+.hero{
+    text-align:center;
+    padding:60px 20px 30px;
+}
+
+.hero h1{
+    font-size:3rem;
+    font-weight:800;
+}
+
+.hero p{
+    color:#9ca3af;
+    margin-top:8px;
+}
+
+/* CONTENT AREA */
+.content-wrap{
+    max-width:860px;
+    margin:0 auto;
+    padding:20px 20px 60px;
+}
+
+/* SECTION CARD */
+.info-card{
+    background:#181818;
+    border-radius:18px;
+    border:1px solid #252525;
+    padding:32px 36px;
+    margin-bottom:24px;
+    transition:0.3s;
+}
+
+.info-card:hover{
+    border-color:rgba(79,209,99,0.3);
+    box-shadow:0 0 20px rgba(79,209,99,0.08);
+}
+
+.info-card-header{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-bottom:18px;
+}
+
+.info-card-icon{
+    width:40px;
+    height:40px;
+    border-radius:10px;
+    background:rgba(79,209,99,0.15);
+    border:1px solid rgba(79,209,99,0.3);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:1.2rem;
+    flex-shrink:0;
+}
+
+.info-card-title{
+    font-size:1.25rem;
+    font-weight:800;
+}
+
+.info-card p{
+    color:#a1a1aa;
+    line-height:1.75;
+    margin-bottom:12px;
+}
+
+.info-card p:last-child{
+    margin-bottom:0;
+}
+
+.info-card ul{
+    list-style:none;
+    margin-top:4px;
+}
+
+.info-card ul li{
+    color:#a1a1aa;
+    line-height:1.75;
+    padding:6px 0;
+    border-bottom:1px solid #252525;
+    display:flex;
+    align-items:flex-start;
+    gap:10px;
+}
+
+.info-card ul li:last-child{
+    border-bottom:none;
+}
+
+.info-card ul li::before{
+    content:"";
+    display:inline-block;
+    width:7px;
+    height:7px;
+    border-radius:50%;
+    background:#4fd163;
+    box-shadow:0 0 6px rgba(79,209,99,0.8);
+    margin-top:8px;
+    flex-shrink:0;
+}
+
+/* HIGHLIGHT BOX */
+.highlight-box{
+    background:rgba(79,209,99,0.08);
+    border:1px solid rgba(79,209,99,0.25);
+    border-radius:12px;
+    padding:16px 20px;
+    margin-top:14px;
+    color:#c9f5d0;
+    font-size:0.92rem;
+    line-height:1.65;
+}
+
+/* FOOTER */
+.footer{
+    text-align:center;
+    padding:40px;
+    color:#666;
+    position:relative;
+    z-index:2;
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="left-header">
+        <a href="/index.html"><img src="ERLCLinkLogo.png" class="logo"></a>
+
+        <a href="https://discord.gg/yourinvite" class="discord-link" target="_blank">
+            Join our Discord
+        </a>
+
+        <a href="/information.html" class="discord-link active">
+            Information
+        </a>
+
+        <a href="/rules.html" class="discord-link">
+            Rules
+        </a>
+    </div>
+
+    <a href="/dashboard.html" class="add-btn">+ Add a Server</a>
+</header>
+
+<section class="hero">
+    <h1>Information</h1>
+    <p>Everything you need to know about ERLCLink.</p>
+</section>
+
+<div class="content-wrap">
+
+    <div class="info-card">
+        <div class="info-card-header">
+            <div class="info-card-icon">🌐</div>
+            <div class="info-card-title">What is ERLCLink?</div>
+        </div>
+        <p>ERLCLink is a server discovery platform built specifically for the Emergency Response: Liberty County (ERLC) Roblox community. Our goal is to make it easy for players to find active, well-run communities that match their playstyle.</p>
+        <p>Whether you're looking for a serious roleplay server, a casual hangout, or a competitive department — ERLCLink helps you find it fast.</p>
+    </div>
+
+    <div class="info-card">
+        <div class="info-card-header">
+            <div class="info-card-icon">➕</div>
+            <div class="info-card-title">How to Add Your Server</div>
+        </div>
+        <p>Adding your server to ERLCLink is free and straightforward. Here's how it works:</p>
+        <ul>
+            <li>Click the <strong style="color:#fff;">+ Add a Server</strong> button in the top right corner.</li>
+            <li>Log in with your Discord account and authorize the ERLCLink bot to your server.</li>
+            <li>Fill in your server's name, description, invite link, and tags.</li>
+            <li>Submit for review — approved servers appear on the discovery page within 24 hours.</li>
+        </ul>
+        <div class="highlight-box">
+            ✅ All listings are reviewed before going live to ensure quality and safety for the community.
+        </div>
+    </div>
+
+    <div class="info-card">
+        <div class="info-card-header">
+            <div class="info-card-icon">📊</div>
+            <div class="info-card-title">How Rankings Work</div>
+        </div>
+        <p>Servers are ranked by the number of joins tracked through ERLCLink. Every time someone clicks <strong style="color:#fff;">Join Server</strong> on a listing, that join is counted toward that server's score.</p>
+        <ul>
+            <li>The homepage showcases the <strong style="color:#fff;">Top 9</strong> most joined servers by default.</li>
+            <li>Rankings update in real time as clicks are recorded.</li>
+            <li>Searching by name shows all matching servers, sorted by join count.</li>
+            <li>There is no pay-to-rank system — all rankings are purely organic.</li>
+        </ul>
+    </div>
+
+    <div class="info-card">
+        <div class="info-card-header">
+            <div class="info-card-icon">🏷️</div>
+            <div class="info-card-title">Tags & Categories</div>
+        </div>
+        <p>When submitting your server, you can add tags to help users find you. Tags describe your server's focus and culture. Examples include:</p>
+        <ul>
+            <li>Roleplay, Serious RP, Casual, Semi-Serious</li>
+            <li>Police, Fire, EMS, Criminal, Civilian</li>
+            <li>Community, Events, Training, Whitelisted</li>
+            <li>Friendly, Active Staff, 18+, Family Friendly</li>
+        </ul>
+        <div class="highlight-box">
+            💡 Choose tags that accurately represent your server. Misleading tags may result in removal.
+        </div>
+    </div>
+
+    <div class="info-card">
+        <div class="info-card-header">
+            <div class="info-card-icon">🤝</div>
+            <div class="info-card-title">Contact & Support</div>
+        </div>
+        <p>Have a question, want to report a listing, or need help with your submission? Reach out to us through our official Discord server. Our team is active and happy to help.</p>
+        <p>For listing removal requests, appeals, or partnership inquiries, please open a ticket in our Discord and a staff member will assist you.</p>
+    </div>
+
+</div>
+
+<footer class="footer">
+    © 2026 ERLCLink
+</footer>
+
+</body>
+</html>

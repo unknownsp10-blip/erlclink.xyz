@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ERLCLink - Rules</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Inter',sans-serif;
+    background:#050505;
+    color:white;
+    overflow-x:hidden;
+    position:relative;
+}
+
+/* GRID BACKGROUND */
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:
+        linear-gradient(to right, rgba(255,255,255,0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.05) 1px, transparent 1px);
+    background-size:40px 40px;
+    animation:gridMove 14s linear infinite;
+    pointer-events:none;
+    z-index:0;
+    opacity:0.6;
+}
+
+body::after{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:
+        radial-gradient(circle at 20% 20%, rgba(79,209,99,0.08), transparent 40%),
+        radial-gradient(circle at 80% 70%, rgba(79,209,99,0.06), transparent 45%);
+    pointer-events:none;
+    z-index:0;
+}
+
+@keyframes gridMove{
+    from{ transform:translateY(0px); }
+    to{ transform:translateY(40px); }
+}
+
+header, section, footer{
+    position:relative;
+    z-index:2;
+}
+
+/* HEADER */
+.header{
+    position:sticky;
+    top:0;
+    z-index:10;
+    background:#111;
+    border-bottom:1px solid #222;
+    padding:15px 25px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.left-header{
+    display:flex;
+    align-items:center;
+    gap:18px;
+}
+
+.logo{
+    height:80px;
+    cursor:pointer;
+    transition:0.2s;
+}
+
+.logo:hover{
+    transform:none;
+}
+
+.discord-link{
+    font-weight:700;
+    font-size:0.95rem;
+    color:rgba(255,255,255,0.85);
+    text-decoration:none;
+    margin-left:6px;
+    transition:0.3s;
+}
+
+.discord-link:hover{
+    color:white;
+    text-shadow:
+        0 0 8px rgba(255,255,255,0.6),
+        0 0 18px rgba(255,255,255,0.4);
+}
+
+.discord-link.active{
+    color:#4fd163;
+    text-shadow:0 0 8px rgba(79,209,99,0.5);
+}
+
+.add-btn{
+    background:#4fd163;
+    color:#111;
+    padding:10px 16px;
+    border-radius:10px;
+    font-weight:700;
+    text-decoration:none;
+    box-shadow:0 0 10px rgba(79,209,99,0.4);
+    transition:0.2s;
+}
+
+.add-btn:hover{
+    transform:translateY(-2px);
+    box-shadow:0 0 18px rgba(79,209,99,0.8);
+}
+
+/* HERO */
+.hero{
+    text-align:center;
+    padding:60px 20px 30px;
+}
+
+.hero h1{
+    font-size:3rem;
+    font-weight:800;
+}
+
+.hero p{
+    color:#9ca3af;
+    margin-top:8px;
+}
+
+/* CONTENT AREA */
+.content-wrap{
+    max-width:860px;
+    margin:0 auto;
+    padding:20px 20px 60px;
+}
+
+/* RULE CARD */
+.rule-card{
+    background:#181818;
+    border-radius:18px;
+    border:1px solid #252525;
+    padding:28px 32px;
+    margin-bottom:16px;
+    transition:0.3s;
+    display:flex;
+    gap:20px;
+    align-items:flex-start;
+}
+
+.rule-card:hover{
+    border-color:rgba(79,209,99,0.3);
+    box-shadow:0 0 20px rgba(79,209,99,0.08);
+}
+
+.rule-number{
+    font-size:1.6rem;
+    font-weight:800;
+    color:#4fd163;
+    line-height:1;
+    min-width:36px;
+    text-shadow:0 0 12px rgba(79,209,99,0.5);
+}
+
+.rule-body{}
+
+.rule-title{
+    font-size:1.1rem;
+    font-weight:800;
+    margin-bottom:8px;
+}
+
+.rule-desc{
+    color:#a1a1aa;
+    line-height:1.75;
+    font-size:0.95rem;
+}
+
+/* WARNING BOX */
+.warning-box{
+    background:rgba(255,80,80,0.07);
+    border:1px solid rgba(255,80,80,0.25);
+    border-radius:12px;
+    padding:16px 20px;
+    margin-bottom:24px;
+    color:#ffb3b3;
+    font-size:0.92rem;
+    line-height:1.65;
+}
+
+/* SECTION LABEL */
+.section-label{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-bottom:16px;
+    margin-top:10px;
+}
+
+.section-label span:first-child{
+    font-size:1.3rem;
+    font-weight:800;
+}
+
+.section-label .pill{
+    font-size:0.78rem;
+    font-weight:600;
+    background:rgba(79,209,99,0.15);
+    color:#4fd163;
+    border:1px solid rgba(79,209,99,0.3);
+    padding:4px 10px;
+    border-radius:999px;
+}
+
+/* FOOTER */
+.footer{
+    text-align:center;
+    padding:40px;
+    color:#666;
+    position:relative;
+    z-index:2;
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="left-header">
+        <a href="/index.html"><img src="ERLCLinkLogo.png" class="logo"></a>
+
+        <a href="https://discord.gg/yourinvite" class="discord-link" target="_blank">
+            Join our Discord
+        </a>
+
+        <a href="/information.html" class="discord-link">
+            Information
+        </a>
+
+        <a href="/rules.html" class="discord-link active">
+            Rules
+        </a>
+    </div>
+
+    <a href="/dashboard.html" class="add-btn">+ Add a Server</a>
+</header>
+
+<section class="hero">
+    <h1>Rules</h1>
+    <p>Please read before listing your server on ERLCLink.</p>
+</section>
+
+<div class="content-wrap">
+
+    <div class="warning-box">
+        ⚠️ Violating these rules may result in your server being removed from ERLCLink without notice. Repeated or serious violations may result in a permanent ban from the platform.
+    </div>
+
+    <div class="section-label">
+        <span>📋 Listing Rules</span>
+        <span class="pill">For server owners</span>
+    </div>
+
+    <div class="rule-card">
+        <div class="rule-number">1</div>
+        <div class="rule-body">
+            <div class="rule-title">Your server must be ERLC-related</div>
+            <div class="rule-desc">All servers listed on ERLCLink must be primarily focused on Emergency Response: Liberty County. Unrelated Discord servers, general gaming servers, or off-topic communities will be rejected.</div>
+        </div>
+    </div>
+
+    <div class="rule-card">
+        <div class="rule-number">2</div>
+        <div class="rule-body">
+            <div class="rule-title">Accurate and honest listings only</div>
+            <div class="rule-desc">Your server name, description, invite link, and tags must accurately represent your community. Do not use misleading descriptions, inflated member counts, or tags that do not apply to your server.</div>
+        </div>
+    </div>
+
+    <div class="rule-card">
+        <div class="rule-number">3</div>
+        <div class="rule-body">
+            <div class="rule-title">Invite links must remain valid</div>
+            <div class="rule-desc">Your Discord invite link must be permanent and never expire. Listings with expired or invalid invite links will be removed. It is your responsibility to keep your listing up to date.</div>
+        </div>
+    </div>
+
+    <div class="rule-card">
+        <div class="rule-number">4</div>
+        <div class="rule-body">
+            <div class="rule-title">No duplicate listings</div>
+            <div class="rule-desc">Each Discord server may only be listed once on ERLCLink. Submitting the same server multiple times under different names or descriptions is not allowed and will result in all copies being removed.</div>
+        </div>
+    </div>
+
+    <div class="rule-card">
+        <div class="rule-number">5</div>
+        <div class="rule-body">
+            <div class="rule-title">No click farming or manipulation</div>
+            <div class="rule-desc">Artificially inflating your join count through bots, scripts, or coordinated clicking campaigns is strictly prohibited. Any server found manipulating rankings will be permanently removed.</div>
+        </div>
+    </div>
+
+    <div class="section-label" style="margin-top:32px;">
+        <span>🛡️ Community Standards</span>
+        <span class="pill">All servers</span>
+    </div>
+
+    <div class="rule-card">
+        <div class="rule-number">6</div>
+        <div class="rule-body">
+            <div class="rule-title">No harmful or illegal content</div>
+            <div class="rule-desc">Servers that promote, distribute, or facilitate harmful, illegal, or hateful content will be immediately removed and permanently banned from ERLCLink. This includes but is not limited to: hate speech, NSFW content, and illegal activity.</div>
+        </div>
+    </div>
+
+    <div class="rule-card">
+        <div class="rule-number">7</div>
+        <div class="rule-body">
+            <div class="rule-title">Servers must be safe for the ERLC community</div>
+            <div class="rule-desc">Your server must maintain a safe and welcoming environment. Servers that are used to harass, dox, or harm other players or communities within ERLC will be removed without appeal.</div>
+        </div>
+    </div>
+
+    <div class="rule-card">
+        <div class="rule-number">8</div>
+        <div class="rule-body">
+            <div class="rule-title">ERLCLink staff decisions are final</div>
+            <div class="rule-desc">Our moderation team has the right to remove any listing that we determine does not meet our standards, even if it does not explicitly violate a listed rule. Appeals can be submitted in our Discord server.</div>
+        </div>
+    </div>
+
+</div>
+
+<footer class="footer">
+    © 2026 ERLCLink
+</footer>
+
+</body>
+</html>
